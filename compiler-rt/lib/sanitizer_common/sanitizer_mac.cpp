@@ -124,9 +124,19 @@ extern "C" int __munmap(void *, size_t) SANITIZER_WEAK_ATTRIBUTE;
 
 // ---------------------- sanitizer_libc.h
 
+// https://github.com/apple/darwin-xnu/blob/main/osfmk/mach/kern_return.h
+#ifndef KERN_DENIED
+#define KERN_DENIED 83
+#endif
+
 // From <mach/vm_statistics.h>, but not on older OSs.
 #ifndef VM_MEMORY_SANITIZER
 #define VM_MEMORY_SANITIZER 99
+#endif
+
+// From <sys/spawn.h> but not in some SDKs
+#ifndef POSIX_SPAWN_CLOEXEC_DEFAULT
+#define	POSIX_SPAWN_CLOEXEC_DEFAULT	0x4000
 #endif
 
 // XNU on Darwin provides a mmap flag that optimizes allocation/deallocation of

@@ -13,6 +13,11 @@
 #include "flang/Common/enum-set.h"
 #include <string_view>
 #include <vector>
+#include <unordered_map>
+#include <array>
+#include <variant>
+#include <optional>
+#include <string>
 
 namespace Fortran::common {
 
